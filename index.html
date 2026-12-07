@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Practice Platform — CS1302 E-Quiz &amp; Coding Practice</title>
+  <meta name="description" content="Interactive Python Practice Platform modeled after the CityU CS1302 E-Quiz system, featuring Topic E-Quizzes, Mock Midterm &amp; Final simulations, live in-browser Python runner, and Coding Drills." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Academic E-Quiz Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <button type="button" class="brand-btn" id="btn-home" title="Back to Course Home">
+          <span class="brand-mark" aria-hidden="true">CityU</span>
+          <span class="brand-text">
+            <span class="brand-dept">Computer Science · Practice Platform</span>
+            <span class="brand-sub">E-Quiz &amp; Python Trainer</span>
+          </span>
+        </button>
+
+        <div class="course-switcher" aria-label="Course selector">
+          <label for="course-select" class="sr-only">Select Course</label>
+          <select id="course-select" class="course-select">
+            <option value="cs1302">CS1302 — Intro to Computer Programming</option>
+            <option value="dse-ict">DSE-ICT — HKDSE ICT Python (Coming Soon)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="mode-pill" role="group" aria-label="Default study mode">
+          <button type="button" class="mode-btn active" data-mode="practice" id="global-mode-practice" title="No penalties, instant explanations">
+            Practice Mode
+          </button>
+          <button type="button" class="mode-btn" data-mode="exam" id="global-mode-exam" title="Timed attempt with CS1302 wrong-check penalties">
+            Exam Mode
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-outline btn-sm" id="btn-open-tutor">
+          <span class="icon-code" aria-hidden="true">&gt;_</span>
+          Online Python Tutor
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Region -->
+  <main class="main-container" id="main-app">
+    <!-- View 1: Course Hub (Decks & Overview) -->
+    <section id="view-hub" class="view active" aria-labelledby="course-heading">
+      <div class="course-banner">
+        <div class="course-banner-text">
+          <div class="course-code-row">
+            <span class="course-tag" id="hub-course-code">CS1302</span>
+            <span class="status-dot-label" id="hub-course-status">Active Question Bank</span>
+          </div>
+          <h1 id="course-heading">CS1302 Introduction to Computer Programming</h1>
+          <p id="hub-course-desc" class="course-subtitle">
+            Practice with authentic CityU E-Quiz mechanics — single &amp; multi-select MCQs, output tracing, and live Python coding drills covering Lectures 1–9, Labs 0–9, and LectureX Review.
+          </p>
+        </div>
+        <div class="course-stats-card" id="hub-stats-card">
+          <div class="stat-item">
+            <span class="stat-value" id="stat-total-questions">0</span>
+            <span class="stat-label">Questions</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-attempted">0</span>
+            <span class="stat-label">Attempted</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-mastery">0%</span>
+            <span class="stat-label">Accuracy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CS1302 Content -->
+      <div id="cs1302-hub-content">
+        <div class="hub-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Deck category filter">
+            <button type="button" class="filter-tab active" data-filter="all">All Practice Sets</button>
+            <button type="button" class="filter-tab" data-filter="exam">Mock Exams</button>
+            <button type="button" class="filter-tab" data-filter="topic">Topics 1–9</button>
+            <button type="button" class="filter-tab" data-filter="coding">Coding Drills</button>
+          </div>
+          <div class="hub-tools-right">
+            <div class="search-box">
+              <input type="search" id="deck-search" placeholder="Search topics or keywords..." aria-label="Search topics or questions" />
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-review-missed" title="Practice questions you flagged or answered incorrectly">
+              ⚑ Missed &amp; Flagged (<span id="missed-count">0</span>)
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-progress" title="Clear saved local progress">
+              Reset Progress
+            </button>
+          </div>
+        </div>
+
+        <div id="deck-sections">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+
+      <!-- DSE-ICT Coming Soon Placeholder -->
+      <div id="dse-ict-hub-content" class="coming-soon-panel hidden">
+        <div class="coming-soon-card">
+          <span class="course-tag muted">DSE-ICT</span>
+          <h2>HKDSE Information &amp; Communication Technology — Programming</h2>
+          <p>
+            The platform architecture is ready for multiple courses. Per your plan, <strong>CS1302 questions are implemented first</strong>, and the <strong>DSE-ICT</strong> module (Algorithm Design, Trace Tables, Subprograms, File Handling &amp; SQL/Python tasks) will be added next.
+          </p>
+          <div class="roadmap-grid">
+            <div class="roadmap-item">
+              <strong>Module 1 · Trace Tables &amp; Flowcharts</strong>
+              <span>Dry-run loops, arrays, and condition branches</span>
+            </div>
+            <div class="roadmap-item">
+              <strong>Module 2 · Sorting &amp; Searching</strong>
+              <span>Bubble sort, insertion sort, linear &amp; binary search</span>
+            </div>
+            <div class="roadmap-item">
+              <strong>Module 3 · Past Paper Long Questions</strong>
+              <span>Structured DSE programming &amp; debugging tasks</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-switch-cs1302">
+            Switch back to CS1302
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: Quiz Cover Page (Moodle E-Quiz Cover Style) -->
+    <section id="view-cover" class="view hidden" aria-labelledby="cover-title">
+      <div class="breadcrumb">
+        <button type="button" class="link-btn" id="cover-back-home">CS1302 Home</button>
+        <span aria-hidden="true">/</span>
+        <span id="cover-breadcrumb">Quiz</span>
+      </div>
+
+      <div class="cover-card">
+        <div class="cover-header">
+          <span class="cover-badge" id="cover-category-badge">E-Quiz</span>
+          <h1 id="cover-title">Mock Midterm</h1>
+          <p id="cover-description" class="cover-desc"></p>
+        </div>
+
+        <div class="cover-rules">
+          <ul id="cover-rules-list">
+            <li>In <strong>Practice Mode</strong>, there is no time pressure and no penalty for clicking <code>Check</code>; full explanations are shown immediately.</li>
+            <li>In <strong>Exam Mode</strong>, the countdown timer runs continuously and incorrect <code>Check</code> submissions attract a partial penalty (e.g., 0.33) to mirror Safe Exam Browser E-Quiz rules.</li>
+            <li>You can use the built-in <strong>Online Python Tutor</strong> scratchpad anytime to test code snippets before checking.</li>
+          </ul>
+        </div>
+
+        <div class="cover-meta">
+          <div class="cover-meta-row">
+            <span>Selected mode:</span>
+            <strong id="cover-mode-label">Practice Mode (Untimed, No Penalty)</strong>
+          </div>
+          <div class="cover-meta-row">
+            <span>Questions:</span>
+            <strong id="cover-question-count">15</strong>
+          </div>
+          <div class="cover-meta-row">
+            <span>Time limit:</span>
+            <strong id="cover-time-limit">Untimed</strong>
+          </div>
+          <div class="cover-meta-row">
+            <span>Layout preference:</span>
+            <div class="layout-choice">
+              <label><input type="radio" name="cover-per-page" value="1" checked /> 1 question per page</label>
+              <label><input type="radio" name="cover-per-page" value="3" /> 3 per page</label>
+              <label><input type="radio" name="cover-per-page" value="all" /> All on one page</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="cover-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cover-cancel">Back to Topics</button>
+          <button type="button" class="btn btn-primary btn-lg" id="btn-attempt-quiz">Attempt quiz now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: Active E-Quiz Workspace (Matches CS1302 E-Quiz Layout) -->
+    <section id="view-quiz" class="view hidden" aria-label="Quiz Workspace">
+      <div class="quiz-page-header">
+        <div class="quiz-title-wrap">
+          <div class="breadcrumb">
+            <button type="button" class="link-btn" id="quiz-back-home">CS1302</button>
+            <span aria-hidden="true">/</span>
+            <span id="quiz-deck-title">Mock Midterm</span>
+          </div>
+          <h1 class="quiz-main-title" id="quiz-heading">CS1302 Introduction to Computer Programming</h1>
+        </div>
+        <div class="quiz-header-controls">
+          <span class="quiz-mode-chip" id="quiz-mode-chip">Practice Mode</span>
+          <label class="per-page-mini">
+            <span>Per page:</span>
+            <select id="quiz-per-page-select" aria-label="Questions per page">
+              <option value="1">1</option>
+              <option value="3">3</option>
+              <option value="all">All</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <!-- Main Question Column -->
+        <div class="quiz-main-col">
+          <!-- Info notice matching CS1302 E-Quiz page 1 ("i") -->
+          <div class="quiz-info-row" id="quiz-info-banner">
+            <div class="q-meta-box info-meta">
+              <div class="q-meta-title">Information</div>
+              <button type="button" class="meta-link-btn" id="btn-flag-info" disabled>
+                <span aria-hidden="true">⚑</span> Information
+              </button>
+            </div>
+            <div class="q-card info-card">
+              For scratching your code, use the
+              <button type="button" class="inline-tutor-link" id="btn-inline-tutor">online python tutor</button>.
+              <span class="info-subnote" id="quiz-info-subnote">Click <strong>Check</strong> on each question to verify your answer before submitting.</span>
+            </div>
+          </div>
+
+          <!-- Active Questions Container -->
+          <div id="questions-container" class="questions-container">
+            <!-- Question blocks rendered here -->
+          </div>
+
+          <!-- Bottom Page Navigation -->
+          <div class="quiz-pagination" id="quiz-pagination">
+            <button type="button" class="btn btn-secondary" id="btn-prev-page">Previous page</button>
+            <span class="page-indicator" id="page-indicator">Page 1 of 1</span>
+            <div class="pagination-right">
+              <button type="button" class="btn btn-primary" id="btn-next-page">Next page</button>
+              <button type="button" class="btn btn-primary hidden" id="btn-bottom-finish">Finish attempt ...</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sticky Quiz Navigation Sidebar -->
+        <aside class="quiz-sidebar" aria-label="Quiz navigation">
+          <div class="timer-box hidden" id="timer-box">
+            Time left <span id="timer-display">0:59:55</span>
+          </div>
+
+          <div class="nav-panel">
+            <h2 class="nav-panel-title">Quiz navigation</h2>
+            <div class="nav-grid" id="quiz-nav-grid">
+              <!-- Numbered squares i, 1, 2... -->
+            </div>
+            <div class="nav-legend">
+              <span><i class="swatch swatch-unanswered"></i> Unanswered</span>
+              <span><i class="swatch swatch-saved"></i> Answered</span>
+              <span><i class="swatch swatch-correct"></i> Correct</span>
+              <span><i class="swatch swatch-wrong"></i> Incorrect</span>
+              <span><i class="swatch swatch-flagged"></i> Flagged</span>
+            </div>
+            <div class="nav-links">
+              <button type="button" class="link-btn finish-link" id="btn-finish-attempt">Finish attempt ...</button>
+              <button type="button" class="btn btn-secondary btn-sm btn-block" id="btn-restart-quiz">Start a new preview</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- View 4: Summary of Attempt / Final Review -->
+    <section id="view-summary" class="view hidden" aria-labelledby="summary-heading">
+      <div class="summary-card">
+        <div class="summary-header">
+          <div>
+            <span class="cover-badge" id="summary-badge">Attempt Summary</span>
+            <h1 id="summary-heading">Summary of attempt</h1>
+          </div>
+          <div class="summary-score-box hidden" id="summary-score-box">
+            <div class="score-big" id="summary-score-big">0.00 / 10.00</div>
+            <div class="score-pct" id="summary-score-pct">0%</div>
+          </div>
+        </div>
+
+        <!-- Topic Breakdown (Shown after submission) -->
+        <div id="review-topic-breakdown" class="review-breakdown hidden"></div>
+
+        <div class="table-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>Question</th>
+                <th>Topic</th>
+                <th>Status</th>
+                <th>Marks</th>
+              </tr>
+            </thead>
+            <tbody id="summary-table-body">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="summary-actions" id="summary-pre-submit-actions">
+          <button type="button" class="btn btn-secondary" id="btn-return-attempt">Return to attempt</button>
+          <button type="button" class="btn btn-primary btn-lg" id="btn-submit-all">Submit all and finish</button>
+        </div>
+
+        <div class="summary-actions hidden" id="summary-post-submit-actions">
+          <button type="button" class="btn btn-secondary" id="btn-review-all-questions">Review all questions &amp; explanations</button>
+          <button type="button" class="btn btn-outline hidden" id="btn-retry-missed">Practice missed questions</button>
+          <button type="button" class="btn btn-primary" id="btn-summary-home">Back to CS1302 Home</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Start Attempt Confirmation Modal (Matches confirm_attempt_quiz.png) -->
+  <div class="modal-backdrop hidden" id="modal-start-confirm" role="dialog" aria-modal="true" aria-labelledby="modal-start-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-start-title">Start attempt</h3>
+        <button type="button" class="modal-close" id="modal-start-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h4>Time limit</h4>
+        <p id="modal-start-text">
+          Your attempt will have a time limit. When you start, the timer will begin to count down. Are you sure you wish to start now?
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="modal-start-confirm-btn">Start attempt</button>
+        <button type="button" class="btn btn-secondary" id="modal-start-cancel-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="modal-submit-confirm" role="dialog" aria-modal="true" aria-labelledby="modal-submit-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-submit-title">Confirmation</h3>
+        <button type="button" class="modal-close" id="modal-submit-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-submit-text">
+          Once you submit, you will complete this attempt and view your full score report and explanations.
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="modal-submit-confirm-btn">Submit all and finish</button>
+        <button type="button" class="btn btn-secondary" id="modal-submit-cancel-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Online Python Tutor / Live Python Scratchpad Drawer -->
+  <aside class="tutor-drawer hidden" id="tutor-drawer" aria-label="Online Python Tutor Scratchpad">
+    <div class="tutor-header">
+      <div class="tutor-title-group">
+        <span class="tutor-badge">Python 3</span>
+        <div>
+          <h3>Online Python Tutor &amp; Scratchpad</h3>
+          <span class="tutor-runtime-status" id="py-runtime-status">Runtime ready on first run (Pyodide)</span>
+        </div>
+      </div>
+      <button type="button" class="modal-close" id="btn-close-tutor" aria-label="Close Python Tutor">&times;</button>
+    </div>
+
+    <div class="tutor-toolbar">
+      <select id="tutor-preset-select" aria-label="Load example snippet">
+        <option value="">Load CS1302 snippet...</option>
+        <option value="precedence">Operator Precedence &amp; Short-Circuit</option>
+        <option value="aliasing">List Aliasing vs Copy</option>
+        <option value="generator">Fibonacci Generator &amp; StopIteration</option>
+        <option value="decorator">Decorator Execution Order</option>
+        <option value="dict_hash">Hashability &amp; Dict Unpacking</option>
+      </select>
+      <div class="tutor-toolbar-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-tutor-clear">Clear</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-tutor-run">▶ Run Python</button>
+      </div>
+    </div>
+
+    <div class="tutor-editor-wrap">
+      <label for="tutor-code" class="sr-only">Python Scratchpad Code</label>
+      <textarea id="tutor-code" class="code-editor" spellcheck="false" placeholder="# Write or paste Python code here to test run...
+x = [1, 2, 3]
+print(x[::-1])"></textarea>
+    </div>
+
+    <div class="tutor-stdin-wrap">
+      <label for="tutor-stdin">Optional <code>input()</code> lines (one per line):</label>
+      <textarea id="tutor-stdin" class="stdin-editor" rows="2" spellcheck="false" placeholder="e.g. 42"></textarea>
+    </div>
+
+    <div class="tutor-output-wrap">
+      <div class="output-head">
+        <span>Console Output</span>
+        <button type="button" class="link-btn" id="btn-clear-output">Clear output</button>
+      </div>
+      <pre id="tutor-output" class="tutor-output">Click "▶ Run Python" to execute your code in the browser.</pre>
+    </div>
+  </aside>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
